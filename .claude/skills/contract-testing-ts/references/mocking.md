@@ -34,14 +34,14 @@ Place `mock` inside a specific method. Only that method gets the mock — other 
 methods:
   findById:
     terms:
-      - constructorParams: ['db']
+      - constructorParams: [{ dbUrl: 'db://localhost/app' }]
         params: [1]
         result: { id: 1, name: John }
   sendEmail:
     mock:
       - ./email-service.contract.yaml
     terms:
-      - constructorParams: ['db']
+      - constructorParams: [{ dbUrl: 'db://localhost/app' }]
         params: [1, 'Welcome!']
         result: { sent: true }
 ```

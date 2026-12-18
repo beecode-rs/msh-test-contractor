@@ -62,9 +62,9 @@ export default defineConfig({
 	plugins: [tsconfigPaths(), contractYamlPlugin()],
 	test: {
 		coverage: {
-			exclude: ['lib/**', 'src/index.ts', 'src/**/__fixtures__/**', ...coverageConfigDefaults.exclude],
+			exclude: ['lib/**', 'src/index.ts', 'src/**/__tests__/**', ...coverageConfigDefaults.exclude],
 		},
-		exclude: ['src/**/__fixtures__/**'],
+		exclude: ['src/**/__tests__/**'],
 		include: ['src/**/*.contract.yaml'],
 		mockReset: true,
 		passWithNoTests: true,
@@ -225,12 +225,7 @@ Contract.yaml covers most testing scenarios. Use Vitest `*.test.ts` only for cas
 - Nondeterministic state (e.g., timestamps that can't be mocked via contract)
 - Complex async patterns (retry with delays, race conditions, streaming)
 
-When you hit such a case, write a Vitest test **only for that specific case** — the rest stays in contract.yaml. Add a comment at the top:
-
-```typescript
-// Supplements: ./my-module.contract.yaml
-// Covers: [what's tested here and why contract.yaml couldn't handle it]
-```
+When you hit such a case, write a Vitest test **only for that specific case**; the rest stays in contract.yaml.
 
 ---
 

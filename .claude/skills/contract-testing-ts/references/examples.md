@@ -72,7 +72,7 @@ methods:
 ```typescript
 // calculator.ts
 export class Calculator {
-	private readonly _value: number
+	protected readonly _value: number
 
 	constructor(initial: number) {
 		this._value = initial
@@ -164,7 +164,7 @@ export const logger = {
 
 ```typescript
 // order-service.ts
-import { logger } from './logger'
+import { logger } from '#src/util/logger.js'
 
 export const orderService = {
 	createOrder: (input: { item: string; price: number }) => {
@@ -198,10 +198,10 @@ methods:
 
 ```typescript
 // user-service-class.ts
-import { emailService } from './email-service'
+import { emailService } from '#src/business/service/email-service.js'
 
 export class UserService {
-	constructor(private db: string) {}
+	constructor(config: { dbUrl: string }) {}
 
 	findById(id: number) {
 		return { id, name: 'John' }
@@ -220,12 +220,12 @@ module: ./user-service-class.js
 subjectType: class
 constructor:
   terms:
-    - params: ['db-connection']
+    - params: [{ dbUrl: 'db://localhost/app' }]
       result: {}
 methods:
   findById:
     terms:
-      - constructorParams: ['db-connection']
+      - constructorParams: [{ dbUrl: 'db://localhost/app' }]
         params: [1]
         result:
           id: 1
@@ -234,7 +234,7 @@ methods:
     mock:
       - ./email-service.contract.yaml
     terms:
-      - constructorParams: ['db-connection']
+      - constructorParams: [{ dbUrl: 'db://localhost/app' }]
         params: [1, 'Welcome!']
         result:
           sent: true
